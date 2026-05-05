@@ -119,9 +119,9 @@ export default function UploadSummary({ lotData, testLogFileName, onSendToAI }: 
             <motion.button whileHover={{ scale: 1.01 }} whileTap={{ scale: 0.99 }} onClick={handleSendToAI}
               className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-gradient-to-r from-violet-500 to-purple-600 text-white text-sm font-medium shadow-lg shadow-violet-500/30 hover:shadow-violet-500/50 transition-shadow">
               <Sparkles className="w-4 h-4" />
-              Send Data to AI Model
+              Quick snapshot
               <Send className="w-4 h-4" />
-            </motion.button>
+            </motion.button> 
           ) : (
             <div className={`w-full flex items-center justify-center gap-2 py-3 rounded-xl border text-sm font-medium ${
               isDark ? 'bg-emerald-500/10 border-emerald-500/20 text-emerald-400' : 'bg-emerald-50 border-emerald-200 text-emerald-600'

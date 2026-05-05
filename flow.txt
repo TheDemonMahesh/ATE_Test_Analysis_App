@@ -1,0 +1,193 @@
+┌────────────────────┐
+│   User Login       │
+│ (Config: Blocks &  │
+│  Test Cases)       │
+└─────────┬──────────┘
+          │
+          ▼
+┌────────────────────┐
+│ Upload Test Logs   │
+│ (Pattern PASS/FAIL)│
+└─────────┬──────────┘
+          │
+          ▼
+┌────────────────────┐
+│ Data Processing    │
+│ - Parse Logs       │
+│ - Map Patterns     │
+│ - Build Dataset    │
+└─────────┬──────────┘
+          │
+          ▼
+┌────────────────────┐
+│ Dashboard          │
+│ - Stats            │
+│ - Graphs           │
+│ - Hierarchy        │
+└─────────┬──────────┘
+          │
+          ▼
+┌────────────────────┐
+
+│ Model Training     │ LSTM - backend
+│ - Learn Fail Trends│
+└─────────┬──────────
+          │
+          ▼
+┌────────────────────┐
+│ Upload STIL File   │
+│ (New Test Input)   │
+└─────────┬──────────┘
+          │
+          ▼
+┌────────────────────┐
+│ STIL Parsing       │
+│ - Patterns         │
+│ - Vectors          │
+└─────────┬──────────┘
+          │
+          ▼
+┌────────────────────┐
+│ Prediction Engine  │
+│ - Fail Probability │
+└─────────┬──────────┘
+          │
+          ▼
+┌──────────────────────────┐
+│ Pattern Optimization     │
+│ - Rank Risky Patterns    │
+│ - Reduce Test Count      │
+└─────────┬────────────────┘
+          │
+          ▼
+┌──────────────────────────┐
+│ AI Agent                │
+│ - Recommend Order       │
+│ - Highlight Fail Zones  │
+└─────────┬────────────────┘
+          │
+          ▼
+┌──────────────────────────┐
+│ Optimized Test Plan      │
+│ (Faster ATE Execution)   │
+└──────────────────────────┘
+
+
+
+
+
+
+
+
+high-end architecture diagram
+
+┌──────────────────────────────┐
+│        FRONTEND (UI)         │
+│ React / Dashboard            │ subgroup 1 
+│ - Login                      │
+│ - Upload Logs / STIL         │ 
+│ - Visualizations             │
+└──────────────┬───────────────┘
+               │ REST APIs
+               ▼
+┌──────────────────────────────┐
+│        API LAYER             │
+│ Flask / FastAPI              │
+│------------------------------│
+│ /login                       │subgroup 2
+│ /upload-log                  │
+│ /upload-stil                 │ backend script - api
+│ /train-model                 │
+│ /predict-patterns            │
+│ /get-dashboard-data          │
+└──────────────┬───────────────┘
+               │
+               ▼
+┌──────────────────────────────┐
+│     BACKEND SERVICES         │
+│------------------------------││subgroup 2
+│ 1. Log Parser Service        │
+│ 2. STIL Parser Service       │
+│ 3. Data Processing Engine (MCP)   │ scan,3,MBIST 
+│ 4. Pattern Mapper            │
+└──────────────┬───────────────┘
+               │
+               ▼
+┌──────────────────────────────┐
+│        DATA LAYER            │
+│------------------------------│
+│ PostgreSQL / MongoDB         │
+│ - Chip Logs                  │
+│ - Pattern Results            │ 
+│ - Test Hierarchy             │sub group 3
+│                              │
+│ Object Storage (Files)       │
+│ - STIL files                 │
+│ - Raw Logs                   │
+└──────────────┬───────────────┘
+               │
+               ▼
+┌──────────────────────────────┐
+│     ML PIPELINE              │
+│------------------------------│
+│ Training Module              │
+│ - Feature Extraction         │
+│ - Pattern Sequences          │
+│ - Label Mapping              │ 
+│                              │
+│ Model (LSTM / CNN)           │
+│ - Saved Model (model.pth)  
+
+    - Learning   │
+└──────────────┬───────────────┘
+               │
+               ▼
+┌──────────────────────────────┐
+│    INFERENCE ENGINE          │
+│------------------------------│
+│ - Load Model                 │
+│ - Predict FAIL Probability   │
+│ - Rank Patterns              │
+└──────────────┬───────────────┘
+               │
+               ▼
+┌──────────────────────────────┐
+│   OPTIMIZATION ENGINE        │
+│------------------------------│subgroup 4
+│ - Sort High-Risk Patterns    │
+│ - Reduce Test Set            │
+│ - Generate Execution Plan    │
+└──────────────┬───────────────┘
+               │
+               ▼
+┌──────────────────────────────┐
+│        AI AGENT              │
+│------------------------------│
+│ - Recommend Test Order       │
+│ - Highlight Weak Blocks      │
+│ - Explain Failures           │
+└──────────────┬───────────────┘
+               │
+               ▼
+┌──────────────────────────────┐
+│        OUTPUT                │
+│------------------------------│
+│ Optimized Test Plan          │
+│ Dashboard Insights           │
+└──────────────────────────────┘
+                                                                                    
+
+
+                                                                             1. DB -> tables -> mapped -> outlog(failed, passed) patten Id, chain, flops, 
+                                                                             
+                                                                             -> Lstm model train ( collad ) python  - CNN.model
+
+
+
+
+
+                                                                             2. input still -> extract Json(table) -> DB -> model -> predict - javscript 
+
+                                                                             
+
+                                                                        

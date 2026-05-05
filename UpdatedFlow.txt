@@ -1,0 +1,100 @@
+====================== 🟦 PRESENT FLOW ======================        ====================== 🟨 DETAILED ARCHITECTURE ======================
+
+┌──────────────┐                                               ┌────────────────────────────────────────────┐
+│ Login        │                                               │ FRONTEND (React UI)                        │
+│ (Config)     │                                               │ - Auth (Config-based access)               │
+└──────┬───────┘                                               │ - Upload UI (Logs / STIL)                  │
+       │                                                       │ - Dashboard (Charts, Hierarchy)            │
+       ▼                                                       │ - Snapshot Manager                         │
+┌──────────────┐                                               └──────────────┬─────────────────────────────┘
+│ Upload Logs  │                                                              │ REST / JSON
+│ (Snapshot)   │                                                              ▼
+└──────┬───────┘                                               ┌────────────────────────────────────────────┐
+       │                                                       │ API LAYER (Flask / FastAPI)                │
+       ▼                                                       │--------------------------------------------│
+┌──────────────┐                                               │ /login                                     │
+│ Data Process │                                               │ /upload-log (Snapshot)                     │
+│ (Parse once) │                                               │ /upload-stil                               │
+└──────┬───────┘                                               │ /train-model                               │
+       │                                                       │ /predict-patterns                          │
+       ▼                                                       │ /dashboard-data                            │
+┌──────────────┐                                               └──────────────┬─────────────────────────────┘
+│ Dashboard    │                                                              ▼
+└──────┬───────┘                                               ┌────────────────────────────────────────────┐
+       │                                                       │ BACKEND SERVICES (Core Logic)              │
+       ▼                                                       │--------------------------------------------│
+┌──────────────┐                                               │ 1. Snapshot Service                        │
+│ Model Train  │Skip                                           │    - Store test logs                       │
+│ (LSTM)       │                                               │    - Versioning                            │
+└──────┬───────┘                                               │                                            │
+       │                                                       │ 2. Parsing Module (Single Source)          │
+       ▼                                                       │    - Log Parser                            │
+┌──────────────┐                                               │    - STIL Parser                           │
+│ Upload STIL  │                                               │                                            │
+└──────┬───────┘                                               │ 3. Data Processing Engine (MCP)            │
+       │                                                       │    - Scan / MBIST / Logic mapping          │
+       ▼                                                       │    - Feature extraction                    │
+┌──────────────┐                                               │                                            │
+│ Prediction   │                                               │ 4. Pattern Mapper                          │
+└──────┬───────┘                                               │    - Pattern ↔ Testcase ↔ Block            │
+       │                                                       └──────────────┬─────────────────────────────┘
+       ▼                                                                      ▼
+┌──────────────┐                                               ┌────────────────────────────────────────────┐
+│ Optimization │                                               │ DATA LAYER                                 │
+└──────┬───────┘                                               │--------------------------------------------│
+       │                                                       │ PostgreSQL / MongoDB                       │
+       ▼                                                       │ - Snapshot metadata                        │
+┌──────────────┐                                               │ - Pattern results                          │
+│ AI Agent     │                                               │ - Hierarchy (Block/Testcase)               │
+└──────┬───────┘                                               │                                            │
+       │                                                       │ Object Storage                             │
+       ▼                                                       │ - STIL files                               │
+┌──────────────┐                                               │ - Raw logs                                 │
+│ Final Output │                                               └──────────────┬─────────────────────────────┘
+└──────────────┘                                                              ▼
+                                                               ┌────────────────────────────────────────────┐
+1. With hardcoded data we have finised this flow.              │ ML PIPELINE                                │
+                                                               │--------------------------------------------│
+                                                               │ Feature Builder                            │
+                                                               │ - Vector sequences                         │
+                                                               │ - Pattern encoding                         │
+                                                               │                                            │
+                                                               │ Training Module                            │
+                                                               │ - LSTM Model                               │
+                                                               │ - Loss / Optimization                      │
+                                                               │                                            │
+                                                               │ Model Registry                             │
+                                                               │ - model.pth                                │
+                                                               └──────────────┬─────────────────────────────┘￼
+
+                                                                              ▼
+                                                               ┌────────────────────────────────────────────┐
+                                                               │ INFERENCE ENGINE                           │
+                                                               │--------------------------------------------│
+                                                               │ - Load trained model                       │
+                                                               │ - Batch prediction                         │
+                                                               │ - Pattern scoring (FAIL probability)       │
+                                                               └──────────────┬─────────────────────────────┘
+                                                                              ▼
+                                                               ┌────────────────────────────────────────────┐
+                                                               │ OPTIMIZATION ENGINE                        │
+                                                               │--------------------------------------------│
+                                                               │ - Rank patterns                            │
+                                                               │ - Threshold filtering                      │
+                                                               │ - Early-stop strategy                      │
+                                                               └──────────────┬─────────────────────────────┘
+                                                                              ▼
+                                                               ┌────────────────────────────────────────────┐
+                                                               │ AI AGENT                                   │
+                                                               │--------------------------------------------│
+                                                               │ - Test order recommendation                │
+                                                               │ - Weak block detection                     │
+                                                               │ - Explanation layer                        │
+                                                               └──────────────┬─────────────────────────────┘
+                                                                              ▼
+                                                               ┌────────────────────────────────────────────┐
+                                                               │ OUTPUT                                     │
+                                                               │--------------------------------------------│
+                                                               │ - Optimized Test Plan                      │
+                                                               │ - Dashboard insights                       │
+                                                               └────────────────────────────────────────────┘
