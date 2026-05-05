@@ -63,3 +63,8 @@ This system processes ATE (Automated Test Equipment) logs from Scan, Stuck-at, A
 AI Test Agent converts traditional testing into a **smart, automated, and self-improving system**, reducing test cost and improving efficiency.
 
 ---
+
+---
+## ⚙️ End to End Workflow
+
+![DETAILED ARCHITECTURE](/FLow.png)
